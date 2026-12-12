@@ -1,0 +1,12 @@
+apiVersion: v2
+name: railwatch
+description: Progressive Canary Deployment, SLO Burn-Rate Gate & DORA Observability Control Plane
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - canary
+  - slo
+  - dora
+  - gitops
+  - observability

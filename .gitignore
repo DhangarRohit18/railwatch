@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Terraform / Infra local state
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+
+# Environment / OS
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+*.tsbuildinfo

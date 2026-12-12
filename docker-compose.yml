@@ -1,0 +1,49 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: railwatch-backend
+    ports:
+      - "8000:8000"
+    environment:
+      RAILWATCH_DATABASE_URL: "sqlite:///./data/railwatch.db"
+      RAILWATCH_SEED_ON_STARTUP: "true"
+      RAILWATCH_CORS_ORIGINS: "http://localhost:5173,http://localhost:8080,http://localhost:3000"
+    volumes:
+      - railwatch_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: railwatch-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: railwatch-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  railwatch_data:
+  prometheus_data:

@@ -1,0 +1,13 @@
+[project]
+name = "railwatch-backend"
+version = "0.1.0"
+description = "Railwatch Progressive Canary Deployment, SLO Burn-Rate Gate & DORA Observability Control Plane"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
